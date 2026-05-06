@@ -1295,7 +1295,7 @@ function AuthScreen({ onLogin }) {
           letterSpacing: -1,
         }}
       >
-        The
+        Fidel
       </div>
       <div
         style=${{
@@ -1306,7 +1306,7 @@ function AuthScreen({ onLogin }) {
           letterSpacing: -1,
         }}
       >
-        Fidel
+        Pro
       </div>
       <div
         style=${{
