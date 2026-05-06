@@ -1,0 +1,139 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  background: #0f1923;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+#root {
+  height: 100%;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+input,
+select,
+textarea {
+  font-family: "Outfit", sans-serif;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.fade {
+  animation: fadeUp 0.22s ease forwards;
+}
+
+.pop {
+  animation: popIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.toast-anim {
+  animation: toastIn 0.25s ease forwards;
+}
+
+.txbtn {
+  border: none;
+  cursor: pointer;
+  font-family: "Outfit", sans-serif;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.txbtn:active {
+  transform: scale(0.94) !important;
+  opacity: 0.88;
+}
+
+.pill {
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  font-family: "Outfit", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.navb {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  font-family: "Outfit", sans-serif;
+}
+
+.rhov:active {
+  background: #f9fafb !important;
+}
+
+#ibanner {
+  display: none;
+  position: fixed;
+  bottom: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a2535;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 100px;
+  font-family: "Outfit", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 9000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  border: 1px solid #2d3d52;
+  white-space: nowrap;
+  gap: 8px;
+  align-items: center;
+}
+
+#ibanner.show {
+  display: flex;
+}
