@@ -2,7 +2,7 @@
       "relation": ["delegate_permission/common.handle_all_urls"],
       "target": {
         "namespace": "android_app",
-        "package_name": "app.netlify.fidelpro.twa",
-        "sha256_cert_fingerprints": ["EC:89:DD:7D:49:65:B3:DD:E2:EE:3D:CA:41:C7:C9:F4:DC:B1:79:A6:07:4A:7E:D7:E5:3B:1F:20:3B:3F:15:D0"]
+        "package_name": "com.abuonsuma.fidel",
+        "sha256_cert_fingerprints": ["FC:5E:39:A5:18:56:8A:11:64:17:16:7B:BA:54:4A:4A:3C:2A:6B:B5:A7:D5:DE:35:F6:33:4E:10:4F:74:F0:BA"]
       }
     }]
