@@ -1,42 +1,38 @@
-const CACHE = 'fidel-v3';
+const CACHE = "fidel-v7";
 const ASSETS = [
-  './',
-  './index.html',
-  'https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap',
-  'https://unpkg.com/preact@10.20.2/dist/preact.min.js',
-  'https://unpkg.com/preact@10.20.2/hooks/dist/hooks.umd.js',
-  'https://unpkg.com/htm@3.1.1/dist/htm.umd.js',
+  "./",
+  "./index.html",
+  "./style.css",
+  "./index.js",
+  "./config.js",
+  "./manifest.json",
+  "./fonts/plex-400.woff2",
+  "./fonts/plex-500.woff2",
+  "./fonts/plex-600.woff2",
+  "./fonts/plex-700.woff2",
+  "./fonts/plex-ext-400.woff2",
+  "./fonts/plex-ext-500.woff2",
+  "./fonts/plex-ext-600.woff2",
+  "./fonts/plex-ext-700.woff2",
+  "./vendor/hooks.umd.js",
+  "./vendor/htm.umd.js",
+  "./vendor/preact.min.js",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/maskable-512.png"
 ];
 
-self.addEventListener('install', e => {
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", (e) => {
   e.waitUntil(
-    caches.open(CACHE).then(c => {
-      return c.addAll(['./','./index.html']).then(() =>
-        Promise.allSettled(ASSETS.slice(2).map(url => c.add(url)))
-      );
-    }).then(() => self.skipWaiting())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
-
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', e => {
-  e.respondWith(
-    caches.match(e.request).then(cached => {
-      if (cached) return cached;
-      return fetch(e.request).then(res => {
-        if (res && res.status === 200 && res.type !== 'opaque') {
-          const clone = res.clone();
-          caches.open(CACHE).then(c => c.put(e.request, clone));
-        }
-        return res;
-      }).catch(() => cached || new Response('Offline', {status: 503}));
-    })
-  );
+self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET") return;
+  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));
 });

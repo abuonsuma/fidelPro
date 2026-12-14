@@ -1,18 +1,30 @@
 {
-  "name": "Fidel App — Agent Closing Assistant",
-  "short_name": "Fidel App",
-  "description": "Daily Float Balancer for Ghana MoMo Agents",
+  "name": "Fidel: MoMo Day Closing",
+  "short_name": "Fidel",
+  "description": "Daily cash and float balancing for mobile money agents in Ghana",
+  "id": "./",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0f1923",
-  "theme_color": "#0f1923",
   "orientation": "portrait",
+  "background_color": "#f3f7f9",
+  "theme_color": "#f3f7f9",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%230f1923'/%3E%3Ctext x='256' y='330' font-size='280' text-anchor='middle' fill='%23f59e0b'%3E%3C/text%3E%3C/svg%3E",
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
